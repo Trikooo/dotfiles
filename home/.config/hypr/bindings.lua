@@ -69,6 +69,25 @@ o.bind("CTRL + C", "Universal copy", uni("CTRL", "code:54", "CTRL SHIFT", "code:
 o.bind("CTRL + V", "Universal paste", uni("CTRL", "code:55", "CTRL SHIFT", "code:55"), { submap_universal = true })
 o.bind("CTRL + X", "Universal cut", sk("CTRL", "code:53"), { submap_universal = true })
 
+-- Mac-style delete to beginning of line (keyd maps Ctrl+Backspace -> F15).
+-- Terminals receive Ctrl+U (code:30); GUI apps receive Shift+Home then BackSpace.
+local function delete_to_line_start()
+  if is_term() then
+    sk("CTRL", "code:30")()
+  else
+    hl.dispatch(hl.dsp.send_key_state({ mods = "SHIFT", key = "code:110", state = "down" }))
+    hl.timer(function()
+      hl.dispatch(hl.dsp.send_key_state({ mods = "SHIFT", key = "code:110", state = "up" }))
+      hl.dispatch(hl.dsp.send_key_state({ mods = "", key = "code:22", state = "down" }))
+      hl.timer(function()
+        hl.dispatch(hl.dsp.send_key_state({ mods = "", key = "code:22", state = "up" }))
+      end, { timeout = 30, type = "oneshot" })
+    end, { timeout = 30, type = "oneshot" })
+  end
+end
+
+o.bind("F15", "Delete to beginning of line", delete_to_line_start, { submap_universal = true, ignore_mods = true })
+
 -- Close windows with CTRL + Q only (the physical Command key); SUPER + Q and
 -- SUPER + W are unbound.
 hl.unbind("SUPER + Q")
