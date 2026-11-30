@@ -86,7 +86,7 @@ local function delete_to_line_start()
   end
 end
 
-o.bind("F15", "Delete to beginning of line", delete_to_line_start, { submap_universal = true, ignore_mods = true })
+o.bind("code:193", "Delete to beginning of line", delete_to_line_start, { submap_universal = true, ignore_mods = true })
 
 -- Close windows with CTRL + Q only (the physical Command key); SUPER + Q and
 -- SUPER + W are unbound.
