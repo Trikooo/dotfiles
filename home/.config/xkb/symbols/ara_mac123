@@ -1,0 +1,16 @@
+default partial alphanumeric_keys
+xkb_symbols "basic" {
+  include "ara(mac)"
+  name[Group1] = "Arabic (Mac, 123)";
+  key <AE01> { [ 1, exclam ] };
+  key <AE02> { [ 2, at ] };
+  key <AE03> { [ 3, numbersign ] };
+  key <AE04> { [ 4, dollar ] };
+  key <AE05> { [ 5, percent ] };
+  key <AE06> { [ 6, asciicircum ] };
+  key <AE07> { [ 7, ampersand ] };
+  key <AE08> { [ 8, asterisk ] };
+  key <AE09> { [ 9, parenleft ] };
+  key <AE10> { [ 0, parenright ] };
+  include "level3(ralt_alt)"
+};

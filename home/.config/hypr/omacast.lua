@@ -1,0 +1,6 @@
+hl.unbind("SUPER + SPACE")
+o.bind("SUPER + SPACE", "omacast launcher", hl.dsp.global("omacast:toggle"), { submap_universal = true })
+hl.define_submap("omacast", function()
+  hl.bind("SUPER + F24", hl.dsp.no_op())
+end)
+hl.layer_rule({ match = { namespace = "^omacast$" }, blur = true, ignore_alpha = 0.3 })

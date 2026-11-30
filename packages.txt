@@ -1,0 +1,12 @@
+# Extra packages on top of a stock Omarchy install (pacman or AUR, via yay).
+keyd
+zen-browser-bin
+superwhisper-bin
+localsend
+notion-desktop
+obsidian
+fcitx5-chinese-addons
+fcitx5-mozc
+fcitx5-hangul
+fcitx5-chewing
+zstd

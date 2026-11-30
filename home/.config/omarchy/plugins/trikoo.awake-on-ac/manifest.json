@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "trikoo.awake-on-ac",
+  "name": "Awake on AC",
+  "version": "1.0.0",
+  "author": "trikoo",
+  "description": "Disables idle screensaver and lock while on AC power / charging.",
+  "kinds": [
+    "service"
+  ],
+  "entryPoints": {
+    "service": "Service.qml"
+  }
+}
