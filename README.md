@@ -11,7 +11,7 @@ Re-runnable; existing files are backed up as `*.bak.<timestamp>`. Skip parts wit
 
 | What | Where |
 |---|---|
-| keyd remap: Super<->Control swap, `ijkl` arrows, Space = F13/F14 | `system/etc/keyd/default.conf` |
+| keyd remap: unified `SUPER \| ALT \| CTRL \| SPACE \| CTRL \| ALT \| SUPER` (Apple + PC auto-detect), `ijkl` arrows, Mac text editing, Space = F13/F14 | `system/etc/keyd/` |
 | Hyprland keybindings (universal copy/paste, ALT workspaces, kite) | `home/.config/hypr/` |
 | Apple Color Emoji + fontconfig | font from the `assets` release, config in `home/.config/fontconfig` |
 | macOS 27 Golden Gate cursor | `home/.local/share/icons/macOS27-GoldenGate`, env in `home/.config/uwsm/env` |

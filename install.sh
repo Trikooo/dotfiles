@@ -70,8 +70,10 @@ done < <(find "$DEST/home" -type f -print0)
 
 # --- 4. keyd -----------------------------------------------------------------
 if ! skip keyd; then
-  log "keyd remap (Super<->Control swap, ijkl arrows, F13/F14 language keys)"
-  sudo install -Dm644 "$DEST/system/etc/keyd/default.conf" /etc/keyd/default.conf
+  log "keyd remap (unified SUPER|ALT|CTRL|SPACE|CTRL|ALT|SUPER for Apple + PC keyboards)"
+  for conf in "$DEST/system/etc/keyd"/*.conf; do
+    sudo install -Dm644 "$conf" "/etc/keyd/$(basename "$conf")"
+  done
   sudo systemctl enable --now keyd
   sudo systemctl restart keyd
 fi
