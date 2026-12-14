@@ -40,8 +40,9 @@ require("hypr.kite")
 require("hypr.omasettings")
 
 
--- Left Control + Space switches the keyboard layout; keyd turns that chord into F14.
+-- Left Control + Space switches the keyboard layout; keyd turns that chord into F14
+-- (evdev KEY_F14 = 184 -> XKB keycode 192 / XF86Launch5).
 -- Right Control + Space remains kite's configured shortcut.
 hl.unbind("SUPER + I")
 hl.unbind("SUPER + SHIFT + I")
-o.bind("F14", "Switch input language", "omarchy-input-method cycle", { submap_universal = true, ignore_mods = true })
+o.bind("code:192", "Switch input language", "omarchy-input-method cycle", { submap_universal = true, ignore_mods = true })

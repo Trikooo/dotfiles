@@ -103,12 +103,21 @@ if ! skip plugins; then
   P="$HOME/.config/omarchy/plugins"; mkdir -p "$P"
   clone() { [[ -d "$P/$2/.git" ]] || git clone -q "$1" "$P/$2" || warn "plugin $2 failed"; }
   clone https://github.com/typecraft-dev/oma-cast.git typecraft.omacast
-  clone https://github.com/culcat/ControlCenter.git io.github.culcat.control-center
+  clone https://github.com/Trikooo/omarchy-control-center.git trikoo.control-center
   clone https://github.com/twiking/omacontrol.git io.github.twiking.omacontrol
   [[ -x "$P/typecraft.omacast/bin/omacast" ]] && ln -sfn "$P/typecraft.omacast/bin/omacast" "$HOME/.local/bin/omacast"
+  # Install LocalSend Drop helper + systemd user unit bundled with trikoo.control-center
+  if [[ -f "$P/trikoo.control-center/scripts/localsend_drop.py" ]]; then
+    mkdir -p "$HOME/.local/share/localsend-drop" "$HOME/.config/systemd/user"
+    install -Dm755 "$P/trikoo.control-center/scripts/localsend_drop.py" "$HOME/.local/share/localsend-drop/localsend_drop.py"
+    [[ -f "$P/trikoo.control-center/localsend-symbolic.svg" ]] && install -Dm644 "$P/trikoo.control-center/localsend-symbolic.svg" "$HOME/.local/share/localsend-drop/localsend-drop-symbolic.svg"
+    install -Dm644 "$P/trikoo.control-center/systemd/localsend-drop.service" "$HOME/.config/systemd/user/localsend-drop.service"
+    systemctl --user daemon-reload || true
+  fi
 fi
 
 # --- 8. apply ----------------------------------------------------------------
 command -v omarchy-restart-xcompose >/dev/null && omarchy-restart-xcompose || true
 command -v hyprctl >/dev/null && hyprctl reload >/dev/null 2>&1 || true
+command -v omarchy >/dev/null && omarchy restart shell >/dev/null 2>&1 || true
 log "Done. Log out and back in once so the cursor, keyboard layout and keyd changes apply everywhere."

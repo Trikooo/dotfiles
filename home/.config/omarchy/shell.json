@@ -3,7 +3,16 @@
     "background": "glassy",
     "layout": {
       "center": [],
-      "centerBegin": [],
+      "centerBegin": [
+        {
+          "birthYear": 2000,
+          "format": "ddd d MMM HH:mm",
+          "formatAlt": "d MMMM 'W'ww yyyy",
+          "id": "omarchy.clock",
+          "lifeExpectancy": 63,
+          "verticalFormat": "HH\n—\nmm"
+        }
+      ],
       "centerEnd": [
         {
           "id": "omarchy.system-update"
@@ -28,18 +37,10 @@
           "id": "omarchy.power"
         },
         {
-          "id": "omarchy.network"
+          "id": "trikoo.control-center"
         },
         {
-          "id": "io.github.culcat.control-center"
-        },
-        {
-          "birthYear": 2000,
-          "format": "dddd h:mm AP",
-          "formatAlt": "d MMMM 'W'ww yyyy",
-          "id": "omarchy.clock",
-          "lifeExpectancy": 90,
-          "verticalFormat": "HH\n—\nmm"
+          "id": "omarchy.mv7plus"
         }
       ],
       "tray": []
@@ -48,7 +49,7 @@
   },
   "dock": {
     "pinned": [
-      "org.gnome.Nautilus",
+      "folio",
       "chromium",
       "foot",
       "omacalc",
@@ -56,7 +57,8 @@
       "X",
       "YouTube"
     ],
-    "position": "bottom"
+    "position": "bottom",
+    "visibility": "hidden"
   },
   "idle": {
     "lock": 300,
