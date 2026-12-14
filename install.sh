@@ -106,13 +106,6 @@ if ! skip plugins; then
   clone https://github.com/Trikooo/omarchy-control-center.git trikoo.control-center
   clone https://github.com/twiking/omacontrol.git io.github.twiking.omacontrol
   [[ -x "$P/typecraft.omacast/bin/omacast" ]] && ln -sfn "$P/typecraft.omacast/bin/omacast" "$HOME/.local/bin/omacast"
-  # Install LocalSend Drop systemd user unit pointing directly at the plugin directory
-  if [[ -f "$P/trikoo.control-center/systemd/localsend-drop.service" ]]; then
-    mkdir -p "$HOME/.config/systemd/user"
-    install -Dm644 "$P/trikoo.control-center/systemd/localsend-drop.service" "$HOME/.config/systemd/user/localsend-drop.service"
-    rm -f "$HOME/.local/share/localsend-drop/localsend_drop.py" "$HOME/.local/share/localsend-drop/localsend-drop-symbolic.svg"
-    systemctl --user daemon-reload || true
-  fi
 fi
 
 # --- 8. apply ----------------------------------------------------------------
