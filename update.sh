@@ -138,24 +138,18 @@ if ! skip plugins; then
   if [[ $DRY_RUN -eq 0 ]]; then
     [[ -x "$P/typecraft.omacast/bin/omacast" ]] && ln -sfn "$P/typecraft.omacast/bin/omacast" "$HOME/.local/bin/omacast"
 
-    # Keep LocalSend Drop helper + systemd user unit in sync with trikoo.control-center
+    # Keep LocalSend Drop systemd user unit synced and running the plugin-managed script
     CC="$P/trikoo.control-center"
-    if [[ -f "$CC/scripts/localsend_drop.py" ]]; then
+    if [[ -f "$CC/systemd/localsend-drop.service" ]]; then
       ls_changed=0
-      mkdir -p "$HOME/.local/share/localsend-drop" "$HOME/.config/systemd/user"
-      if ! cmp -s "$CC/scripts/localsend_drop.py" "$HOME/.local/share/localsend-drop/localsend_drop.py" 2>/dev/null; then
-        install -Dm755 "$CC/scripts/localsend_drop.py" "$HOME/.local/share/localsend-drop/localsend_drop.py"
-        ls_changed=1
-      fi
-      if [[ -f "$CC/localsend-symbolic.svg" ]] && ! cmp -s "$CC/localsend-symbolic.svg" "$HOME/.local/share/localsend-drop/localsend-drop-symbolic.svg" 2>/dev/null; then
-        install -Dm644 "$CC/localsend-symbolic.svg" "$HOME/.local/share/localsend-drop/localsend-drop-symbolic.svg"
-      fi
-      if [[ -f "$CC/systemd/localsend-drop.service" ]] && ! cmp -s "$CC/systemd/localsend-drop.service" "$HOME/.config/systemd/user/localsend-drop.service" 2>/dev/null; then
+      mkdir -p "$HOME/.config/systemd/user"
+      if ! cmp -s "$CC/systemd/localsend-drop.service" "$HOME/.config/systemd/user/localsend-drop.service" 2>/dev/null; then
         install -Dm644 "$CC/systemd/localsend-drop.service" "$HOME/.config/systemd/user/localsend-drop.service"
         systemctl --user daemon-reload || true
         ls_changed=1
       fi
-      if [[ $ls_changed -eq 1 ]] && systemctl --user is-active --quiet localsend-drop.service; then
+      rm -f "$HOME/.local/share/localsend-drop/localsend_drop.py" "$HOME/.local/share/localsend-drop/localsend-drop-symbolic.svg"
+      if [[ $ls_changed -eq 1 || $plugins_changed -eq 1 ]] && systemctl --user is-active --quiet localsend-drop.service; then
         systemctl --user restart localsend-drop.service || true
         printf '  restarted localsend-drop.service\n'
       fi
