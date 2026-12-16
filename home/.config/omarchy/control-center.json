@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "order": [
+    "bento",
+    "system",
+    "display",
+    "sound",
+    "media",
+    "actions"
+  ],
+  "sections": {
+    "bento": true,
+    "system": true,
+    "display": true,
+    "sound": true,
+    "media": true,
+    "actions": true
+  },
+  "tiles": {
+    "wifi": true,
+    "bluetooth": true,
+    "localsend": true,
+    "dnd": true,
+    "nightlight": true,
+    "stayawake": true,
+    "screenshot": true,
+    "record": true,
+    "style": true,
+    "lock": true
+  },
+  "mediaMode": "auto",
+  "showMicMuteOnSound": true,
+  "keyboardShortcuts": true
+}

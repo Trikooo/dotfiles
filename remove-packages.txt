@@ -1,0 +1,26 @@
+# Stock Omarchy bloat packages to uninstall on setup and updates.
+# Intentionally kept: chromium, localsend, obsidian, opencode, pi-coding-agent, herdr.
+libreoffice-fresh
+cliamp
+disktree-bin
+pinta
+aether
+papers
+omarchy-themes-loops
+gliff
+hype
+omawrite
+fantasi
+signed
+flowtunes
+omarchy-local-ai
+omacut
+monologue
+tobi-try
+openai-codex
+moonlight-qt
+fcitx5-table-extra
+fcitx5-mozc
+fcitx5-chinese-addons
+fcitx5-hangul
+fcitx5-chewing

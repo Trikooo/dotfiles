@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" fill="none">
+  <title>Calculator (Omarchy Rounded)</title>
+  <defs>
+    <clipPath id="tile-clip">
+      <path d="M 0.00 366.51 C 0.00 238.22 0.00 174.07 24.97 125.07 A 229.07 229.07 0 0 1 125.07 24.97 C 174.07 0.00 238.22 0.00 366.51 0.00 L 657.49 0.00 C 785.78 0.00 849.93 0.00 898.93 24.97 A 229.07 229.07 0 0 1 999.03 125.07 C 1024.00 174.07 1024.00 238.22 1024.00 366.51 L 1024.00 657.49 C 1024.00 785.78 1024.00 849.93 999.03 898.93 A 229.07 229.07 0 0 1 898.93 999.03 C 849.93 1024.00 785.78 1024.00 657.49 1024.00 L 366.51 1024.00 C 238.22 1024.00 174.07 1024.00 125.07 999.03 A 229.07 229.07 0 0 1 24.97 898.93 C 0.00 849.93 0.00 785.78 0.00 657.49 Z" />
+    </clipPath>
+
+    <!-- Exact background gradient: #232323 (0%) -> #0E0E0E (100%) -->
+    <linearGradient id="tile-bg" x1="512" y1="0" x2="512" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#232323" />
+      <stop offset="100%" stop-color="#0E0E0E" />
+    </linearGradient>
+
+    <!-- 2 Tile Inner Shadows (NO drop shadow):
+         1) White 25%, y: +4px, blur: 8px (stdDeviation=4) — overhead top light
+         2) Black 65%, y: -6px, blur: 12px (stdDeviation=6) — complementary bottom bevel -->
+    <filter id="tile-inner-shadows" x="0" y="0" width="1024" height="1024" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feOffset in="SourceAlpha" dx="0" dy="4" result="topOff" />
+      <feGaussianBlur in="topOff" stdDeviation="4" result="topBlur" />
+      <feComposite in="SourceAlpha" in2="topBlur" operator="out" result="topCut" />
+      <feFlood flood-color="#FFFFFF" flood-opacity="0.25" result="topColor" />
+      <feComposite in="topColor" in2="topCut" operator="in" result="innerLight" />
+
+      <feOffset in="SourceAlpha" dx="0" dy="-6" result="botOff" />
+      <feGaussianBlur in="botOff" stdDeviation="6" result="botBlur" />
+      <feComposite in="SourceAlpha" in2="botBlur" operator="out" result="botCut" />
+      <feFlood flood-color="#000000" flood-opacity="0.65" result="botColor" />
+      <feComposite in="botColor" in2="botCut" operator="in" result="innerDark" />
+
+      <feMerge>
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="innerDark" />
+        <feMergeNode in="innerLight" />
+      </feMerge>
+    </filter>
+
+    <!-- Logo Glyph Inner Shadow ONLY (NO drop shadow):
+         Top overhead white inner highlight + subtle bottom dark inner bevel -->
+    <filter id="glyph-inner-shadow" x="0" y="0" width="1024" height="1024" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feOffset in="SourceAlpha" dx="0" dy="3" result="gTopOff" />
+      <feGaussianBlur in="gTopOff" stdDeviation="3" result="gTopBlur" />
+      <feComposite in="SourceAlpha" in2="gTopBlur" operator="out" result="gTopCut" />
+      <feFlood flood-color="#FFFFFF" flood-opacity="0.35" result="gTopCol" />
+      <feComposite in="gTopCol" in2="gTopCut" operator="in" result="gInnerTop" />
+
+      <feOffset in="SourceAlpha" dx="0" dy="-3" result="gBotOff" />
+      <feGaussianBlur in="gBotOff" stdDeviation="3" result="gBotBlur" />
+      <feComposite in="SourceAlpha" in2="gBotBlur" operator="out" result="gBotCut" />
+      <feFlood flood-color="#000000" flood-opacity="0.30" result="gBotCol" />
+      <feComposite in="gBotCol" in2="gBotCut" operator="in" result="gInnerBot" />
+
+      <feMerge>
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="gInnerBot" />
+        <feMergeNode in="gInnerTop" />
+      </feMerge>
+    </filter>
+
+    <linearGradient id="calc-silver" x1="512" y1="212" x2="512" y2="812" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4F4F5" />
+      <stop offset="55%" stop-color="#D4D4D8" />
+      <stop offset="100%" stop-color="#9CA3AF" />
+    </linearGradient>
+    <linearGradient id="calc-orange" x1="672" y1="534" x2="672" y2="812" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDBA74" />
+      <stop offset="45%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#tile-clip)">
+    <path d="M 0.00 366.51 C 0.00 238.22 0.00 174.07 24.97 125.07 A 229.07 229.07 0 0 1 125.07 24.97 C 174.07 0.00 238.22 0.00 366.51 0.00 L 657.49 0.00 C 785.78 0.00 849.93 0.00 898.93 24.97 A 229.07 229.07 0 0 1 999.03 125.07 C 1024.00 174.07 1024.00 238.22 1024.00 366.51 L 1024.00 657.49 C 1024.00 785.78 1024.00 849.93 999.03 898.93 A 229.07 229.07 0 0 1 898.93 999.03 C 849.93 1024.00 785.78 1024.00 657.49 1024.00 L 366.51 1024.00 C 238.22 1024.00 174.07 1024.00 125.07 999.03 A 229.07 229.07 0 0 1 24.97 898.93 C 0.00 849.93 0.00 785.78 0.00 657.49 Z" fill="url(#tile-bg)" filter="url(#tile-inner-shadows)" />
+    <g filter="url(#glyph-inner-shadow)">
+      <path d="M 212.00 311.20 C 212.00 276.48 212.00 259.12 218.76 245.85 A 62.00 62.00 0 0 1 245.85 218.76 C 259.12 212.00 276.48 212.00 311.20 212.00 L 390.80 212.00 C 425.52 212.00 442.88 212.00 456.15 218.76 A 62.00 62.00 0 0 1 483.24 245.85 C 490.00 259.12 490.00 276.48 490.00 311.20 L 490.00 390.80 C 490.00 425.52 490.00 442.88 483.24 456.15 A 62.00 62.00 0 0 1 456.15 483.24 C 442.88 490.00 425.52 490.00 390.80 490.00 L 311.20 490.00 C 276.48 490.00 259.12 490.00 245.85 483.24 A 62.00 62.00 0 0 1 218.76 456.15 C 212.00 442.88 212.00 425.52 212.00 390.80 Z" fill="url(#calc-silver)" />
+      <rect x="285" y="333" width="132" height="36" rx="18" fill="#181818" />
+      <rect x="333" y="285" width="36" height="132" rx="18" fill="#181818" />
+
+      <path d="M 534.00 311.20 C 534.00 276.48 534.00 259.12 540.76 245.85 A 62.00 62.00 0 0 1 567.85 218.76 C 581.12 212.00 598.48 212.00 633.20 212.00 L 712.80 212.00 C 747.52 212.00 764.88 212.00 778.15 218.76 A 62.00 62.00 0 0 1 805.24 245.85 C 812.00 259.12 812.00 276.48 812.00 311.20 L 812.00 390.80 C 812.00 425.52 812.00 442.88 805.24 456.15 A 62.00 62.00 0 0 1 778.15 483.24 C 764.88 490.00 747.52 490.00 712.80 490.00 L 633.20 490.00 C 598.48 490.00 581.12 490.00 567.85 483.24 A 62.00 62.00 0 0 1 540.76 456.15 C 534.00 442.88 534.00 425.52 534.00 390.80 Z" fill="url(#calc-silver)" />
+      <rect x="607" y="333" width="132" height="36" rx="18" fill="#181818" />
+
+      <path d="M 212.00 633.20 C 212.00 598.48 212.00 581.12 218.76 567.85 A 62.00 62.00 0 0 1 245.85 540.76 C 259.12 534.00 276.48 534.00 311.20 534.00 L 390.80 534.00 C 425.52 534.00 442.88 534.00 456.15 540.76 A 62.00 62.00 0 0 1 483.24 567.85 C 490.00 581.12 490.00 598.48 490.00 633.20 L 490.00 712.80 C 490.00 747.52 490.00 764.88 483.24 778.15 A 62.00 62.00 0 0 1 456.15 805.24 C 442.88 812.00 425.52 812.00 390.80 812.00 L 311.20 812.00 C 276.48 812.00 259.12 812.00 245.85 805.24 A 62.00 62.00 0 0 1 218.76 778.15 C 212.00 764.88 212.00 747.52 212.00 712.80 Z" fill="url(#calc-silver)" />
+      <g transform="rotate(45 351 673)">
+        <rect x="285" y="655" width="132" height="36" rx="18" fill="#181818" />
+        <rect x="333" y="607" width="36" height="132" rx="18" fill="#181818" />
+      </g>
+
+      <path d="M 534.00 633.20 C 534.00 598.48 534.00 581.12 540.76 567.85 A 62.00 62.00 0 0 1 567.85 540.76 C 581.12 534.00 598.48 534.00 633.20 534.00 L 712.80 534.00 C 747.52 534.00 764.88 534.00 778.15 540.76 A 62.00 62.00 0 0 1 805.24 567.85 C 812.00 581.12 812.00 598.48 812.00 633.20 L 812.00 712.80 C 812.00 747.52 812.00 764.88 805.24 778.15 A 62.00 62.00 0 0 1 778.15 805.24 C 764.88 812.00 747.52 812.00 712.80 812.00 L 633.20 812.00 C 598.48 812.00 581.12 812.00 567.85 805.24 A 62.00 62.00 0 0 1 540.76 778.15 C 534.00 764.88 534.00 747.52 534.00 712.80 Z" fill="url(#calc-orange)" />
+      <rect x="607" y="630" width="132" height="34" rx="17" fill="#141414" />
+      <rect x="607" y="684" width="132" height="34" rx="17" fill="#141414" />
+    </g>
+  </g>
+</svg>

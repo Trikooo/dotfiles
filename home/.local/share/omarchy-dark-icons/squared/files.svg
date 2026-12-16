@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" fill="none">
+  <title>Files (Omarchy Squared)</title>
+  <defs>
+    <clipPath id="tile-clip">
+      <rect x="0" y="0" width="1024" height="1024" />
+    </clipPath>
+
+    <!-- Exact background gradient: #232323 (0%) -> #0E0E0E (100%) -->
+    <linearGradient id="tile-bg" x1="512" y1="0" x2="512" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#232323" />
+      <stop offset="100%" stop-color="#0E0E0E" />
+    </linearGradient>
+
+    <!-- 2 Tile Inner Shadows (NO drop shadow):
+         1) White 25%, y: +4px, blur: 8px (stdDeviation=4) — overhead top light
+         2) Black 65%, y: -6px, blur: 12px (stdDeviation=6) — complementary bottom bevel -->
+    <filter id="tile-inner-shadows" x="0" y="0" width="1024" height="1024" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feOffset in="SourceAlpha" dx="0" dy="4" result="topOff" />
+      <feGaussianBlur in="topOff" stdDeviation="4" result="topBlur" />
+      <feComposite in="SourceAlpha" in2="topBlur" operator="out" result="topCut" />
+      <feFlood flood-color="#FFFFFF" flood-opacity="0.25" result="topColor" />
+      <feComposite in="topColor" in2="topCut" operator="in" result="innerLight" />
+
+      <feOffset in="SourceAlpha" dx="0" dy="-6" result="botOff" />
+      <feGaussianBlur in="botOff" stdDeviation="6" result="botBlur" />
+      <feComposite in="SourceAlpha" in2="botBlur" operator="out" result="botCut" />
+      <feFlood flood-color="#000000" flood-opacity="0.65" result="botColor" />
+      <feComposite in="botColor" in2="botCut" operator="in" result="innerDark" />
+
+      <feMerge>
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="innerDark" />
+        <feMergeNode in="innerLight" />
+      </feMerge>
+    </filter>
+
+    <!-- Logo Glyph Inner Shadow ONLY (NO drop shadow):
+         Top overhead white inner highlight + subtle bottom dark inner bevel -->
+    <filter id="glyph-inner-shadow" x="0" y="0" width="1024" height="1024" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feOffset in="SourceAlpha" dx="0" dy="3" result="gTopOff" />
+      <feGaussianBlur in="gTopOff" stdDeviation="3" result="gTopBlur" />
+      <feComposite in="SourceAlpha" in2="gTopBlur" operator="out" result="gTopCut" />
+      <feFlood flood-color="#FFFFFF" flood-opacity="0.35" result="gTopCol" />
+      <feComposite in="gTopCol" in2="gTopCut" operator="in" result="gInnerTop" />
+
+      <feOffset in="SourceAlpha" dx="0" dy="-3" result="gBotOff" />
+      <feGaussianBlur in="gBotOff" stdDeviation="3" result="gBotBlur" />
+      <feComposite in="SourceAlpha" in2="gBotBlur" operator="out" result="gBotCut" />
+      <feFlood flood-color="#000000" flood-opacity="0.30" result="gBotCol" />
+      <feComposite in="gBotCol" in2="gBotCut" operator="in" result="gInnerBot" />
+
+      <feMerge>
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="gInnerBot" />
+        <feMergeNode in="gInnerTop" />
+      </feMerge>
+    </filter>
+
+    <linearGradient id="f4-top" x1="512" y1="244" x2="512" y2="412" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D4D8E0" />
+      <stop offset="100%" stop-color="#8C95A4" />
+    </linearGradient>
+    <linearGradient id="f4-bot" x1="512" y1="398" x2="512" y2="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F1F5F9" />
+      <stop offset="48%" stop-color="#C8D0DC" />
+      <stop offset="100%" stop-color="#8A94A6" />
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#tile-clip)">
+    <rect x="0" y="0" width="1024" height="1024" fill="url(#tile-bg)" filter="url(#tile-inner-shadows)" />
+    <g filter="url(#glyph-inner-shadow)">
+      <path d="M 196 322 C 196 266 218 246 274 246 L 420 246 C 452 246 470 258 492 284 L 508 302 C 524 318 540 324 570 324 L 754 324 C 806 324 828 344 828 386 L 828 394 L 196 394 Z" fill="url(#f4-top)" />
+      <path d="M 196.00 478.40 C 196.00 459.36 196.00 449.84 199.71 442.56 A 34.00 34.00 0 0 1 214.56 427.71 C 221.84 424.00 231.36 424.00 250.40 424.00 L 773.60 424.00 C 792.64 424.00 802.16 424.00 809.44 427.71 A 34.00 34.00 0 0 1 824.29 442.56 C 828.00 449.84 828.00 459.36 828.00 478.40 L 828.00 662.80 C 828.00 703.12 828.00 723.29 820.15 738.69 A 72.00 72.00 0 0 1 788.69 770.15 C 773.29 778.00 753.12 778.00 712.80 778.00 L 311.20 778.00 C 270.88 778.00 250.71 778.00 235.31 770.15 A 72.00 72.00 0 0 1 203.85 738.69 C 196.00 723.29 196.00 703.12 196.00 662.80 Z" fill="url(#f4-bot)" />
+    </g>
+  </g>
+</svg>

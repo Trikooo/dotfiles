@@ -5,8 +5,5 @@ superwhisper-bin
 localsend
 notion-desktop
 obsidian
-fcitx5-chinese-addons
-fcitx5-mozc
-fcitx5-hangul
-fcitx5-chewing
+mactahoe-icon-theme-git
 zstd

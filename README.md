@@ -7,7 +7,7 @@ curl -fsSL https://raw.githubusercontent.com/Trikooo/dotfiles/master/install.sh 
 ```
 
 Re-runnable; existing files are backed up as `*.bak.<timestamp>`. Skip parts with
-`SKIP="packages apps keyd emoji cursor plugins"`.
+`SKIP="packages debloat apps keyd emoji cursor icons plugins"`.
 
 ## Updating & Syncing
 
@@ -30,10 +30,13 @@ Re-runnable; existing files are backed up as `*.bak.<timestamp>`. Skip parts wit
 | Hyprland keybindings (universal copy/paste, ALT workspaces, kite) | `home/.config/hypr/` |
 | Apple Color Emoji + fontconfig | font from the `assets` release, config in `home/.config/fontconfig` |
 | macOS 27 Golden Gate cursor | `home/.local/share/icons/macOS27-GoldenGate`, env in `home/.config/uwsm/env` |
+| Omarchy Dark Icons (rounded Apple 60% squircle ↔ squared `0px`, `omarchy-icons-toggle`, `Super+Alt+I`) | `home/.local/share/omarchy-dark-icons`, `setup-icons.sh`, `docs/omarchy-dark-icons-guidelines.md` |
 | [kite](https://github.com/Trikooo/kite), [quran](https://github.com/Trikooo/quran) | installed from AUR, or built from GitHub |
-| [omarchy-control-center](https://github.com/Trikooo/omarchy-control-center) | customizable Control Center plugin + LocalSend daemon |
+| [omarchy-control-center](https://github.com/Trikooo/omarchy-control-center) | customizable Control Center plugin (`control-center.json`) + built-in LocalSend |
+| [omarchy-lock-explorer](https://github.com/SirJul1337/omarchy-lock-explorer) | lock screen explorer plugin |
 | Omarchy shell layout, my plugins, foot, nvim, Arabic xkb layout, XCompose | `home/` |
 | Extra packages | `packages.txt` |
+| Omarchy debloat (unwanted packages + web apps) | `debloat.sh`, `remove-packages.txt`, `remove-webapps.txt` |
 
 Not included: `monitors.lua` (machine-specific), [kin](https://github.com/Trikooo/kin) (prototype).
 

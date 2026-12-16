@@ -1,0 +1,15 @@
+# Preinstalled Omarchy web app and launcher .desktop files to remove from
+# ~/.local/share/applications.
+# Intentionally kept: Discord.desktop.
+HEY.desktop
+X.desktop
+WhatsApp.desktop
+Spotify.desktop
+YouTube.desktop
+Zoom.desktop
+Google Contacts.desktop
+Google Maps.desktop
+Google Messages.desktop
+Google Photos.desktop
+Game Vibes.desktop
+omarchy-agent-codex.desktop

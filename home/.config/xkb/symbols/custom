@@ -1,0 +1,8 @@
+// Map Right Alt (<RALT>) to Hyper_L on Mod3 so keyd's [hyper:G] layer acts
+// as an independent Hyper (MOD3) modifier alongside Ctrl, Alt, Shift, Super.
+partial modifier_keys
+xkb_symbols "ralt_hyper" {
+  replace key <RALT> { [ Hyper_L ], type[Group1] = "ONE_LEVEL" };
+  modifier_map None { <RALT> };
+  modifier_map Mod3 { <RALT> };
+};

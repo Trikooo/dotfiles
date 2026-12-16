@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" fill="none">
+  <title>Print Settings (Omarchy Squared)</title>
+  <defs>
+    <clipPath id="tile-clip">
+      <rect x="0" y="0" width="1024" height="1024" />
+    </clipPath>
+
+    <!-- Exact background gradient: #232323 (0%) -> #0E0E0E (100%) -->
+    <linearGradient id="tile-bg" x1="512" y1="0" x2="512" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#232323" />
+      <stop offset="100%" stop-color="#0E0E0E" />
+    </linearGradient>
+
+    <!-- 2 Tile Inner Shadows (NO drop shadow):
+         1) White 25%, y: +4px, blur: 8px (stdDeviation=4) — overhead top light
+         2) Black 65%, y: -6px, blur: 12px (stdDeviation=6) — complementary bottom bevel -->
+    <filter id="tile-inner-shadows" x="0" y="0" width="1024" height="1024" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feOffset in="SourceAlpha" dx="0" dy="4" result="topOff" />
+      <feGaussianBlur in="topOff" stdDeviation="4" result="topBlur" />
+      <feComposite in="SourceAlpha" in2="topBlur" operator="out" result="topCut" />
+      <feFlood flood-color="#FFFFFF" flood-opacity="0.25" result="topColor" />
+      <feComposite in="topColor" in2="topCut" operator="in" result="innerLight" />
+
+      <feOffset in="SourceAlpha" dx="0" dy="-6" result="botOff" />
+      <feGaussianBlur in="botOff" stdDeviation="6" result="botBlur" />
+      <feComposite in="SourceAlpha" in2="botBlur" operator="out" result="botCut" />
+      <feFlood flood-color="#000000" flood-opacity="0.65" result="botColor" />
+      <feComposite in="botColor" in2="botCut" operator="in" result="innerDark" />
+
+      <feMerge>
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="innerDark" />
+        <feMergeNode in="innerLight" />
+      </feMerge>
+    </filter>
+
+    <!-- Logo Glyph Inner Shadow ONLY (NO drop shadow):
+         Top overhead white inner highlight + subtle bottom dark inner bevel -->
+    <filter id="glyph-inner-shadow" x="0" y="0" width="1024" height="1024" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feOffset in="SourceAlpha" dx="0" dy="3" result="gTopOff" />
+      <feGaussianBlur in="gTopOff" stdDeviation="3" result="gTopBlur" />
+      <feComposite in="SourceAlpha" in2="gTopBlur" operator="out" result="gTopCut" />
+      <feFlood flood-color="#FFFFFF" flood-opacity="0.35" result="gTopCol" />
+      <feComposite in="gTopCol" in2="gTopCut" operator="in" result="gInnerTop" />
+
+      <feOffset in="SourceAlpha" dx="0" dy="-3" result="gBotOff" />
+      <feGaussianBlur in="gBotOff" stdDeviation="3" result="gBotBlur" />
+      <feComposite in="SourceAlpha" in2="gBotBlur" operator="out" result="gBotCut" />
+      <feFlood flood-color="#000000" flood-opacity="0.30" result="gBotCol" />
+      <feComposite in="gBotCol" in2="gBotCut" operator="in" result="gInnerBot" />
+
+      <feMerge>
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="gInnerBot" />
+        <feMergeNode in="gInnerTop" />
+      </feMerge>
+    </filter>
+
+    <linearGradient id="pr-grad" x1="512" y1="112" x2="512" y2="912" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2F2F2" />
+      <stop offset="55%" stop-color="#C8C8C8" />
+      <stop offset="100%" stop-color="#939393" />
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#tile-clip)">
+    <rect x="0" y="0" width="1024" height="1024" fill="url(#tile-bg)" filter="url(#tile-inner-shadows)" />
+    <g filter="url(#glyph-inner-shadow)">
+      <g transform="translate(512 512) scale(0.76) translate(-512 -512)">
+        <path d="M 288.00 182.40 C 288.00 157.76 288.00 145.44 292.80 136.02 A 44.00 44.00 0 0 1 312.02 116.80 C 321.44 112.00 333.76 112.00 358.40 112.00 L 665.60 112.00 C 690.24 112.00 702.56 112.00 711.98 116.80 A 44.00 44.00 0 0 1 731.20 136.02 C 736.00 145.44 736.00 157.76 736.00 182.40 L 736.00 245.60 C 736.00 253.44 736.00 257.36 734.47 260.36 A 14.00 14.00 0 0 1 728.36 266.47 C 725.36 268.00 721.44 268.00 713.60 268.00 L 310.40 268.00 C 302.56 268.00 298.64 268.00 295.64 266.47 A 14.00 14.00 0 0 1 289.53 260.36 C 288.00 257.36 288.00 253.44 288.00 245.60 Z" fill="url(#pr-grad)" />
+        <path d="M 96.00 457.60 C 96.00 403.83 96.00 376.95 106.46 356.42 A 96.00 96.00 0 0 1 148.42 314.46 C 168.95 304.00 195.83 304.00 249.60 304.00 L 774.40 304.00 C 828.17 304.00 855.05 304.00 875.58 314.46 A 96.00 96.00 0 0 1 917.54 356.42 C 928.00 376.95 928.00 403.83 928.00 457.60 L 928.00 574.40 C 928.00 616.96 928.00 638.25 919.72 654.50 A 76.00 76.00 0 0 1 886.50 687.72 C 870.25 696.00 848.96 696.00 806.40 696.00 L 800.80 696.00 C 790.72 696.00 785.68 696.00 781.83 694.04 A 18.00 18.00 0 0 1 773.96 686.17 C 772.00 682.32 772.00 677.28 772.00 667.20 L 772.00 575.20 C 772.00 557.28 772.00 548.32 768.51 541.47 A 32.00 32.00 0 0 0 754.53 527.49 C 747.68 524.00 738.72 524.00 720.80 524.00 L 303.20 524.00 C 285.28 524.00 276.32 524.00 269.47 527.49 A 32.00 32.00 0 0 0 255.49 541.47 C 252.00 548.32 252.00 557.28 252.00 575.20 L 252.00 667.20 C 252.00 677.28 252.00 682.32 250.04 686.17 A 18.00 18.00 0 0 1 242.17 694.04 C 238.32 696.00 233.28 696.00 223.20 696.00 L 217.60 696.00 C 175.04 696.00 153.75 696.00 137.50 687.72 A 76.00 76.00 0 0 1 104.28 654.50 C 96.00 638.25 96.00 616.96 96.00 574.40 Z M 840.00 412.00 A 24.00 24.00 0 1 0 792.00 412.00 A 24.00 24.00 0 1 0 840.00 412.00 Z" fill="url(#pr-grad)" fill-rule="evenodd" />
+        <path d="M 288.00 595.20 C 288.00 582.88 288.00 576.72 290.40 572.01 A 22.00 22.00 0 0 1 300.01 562.40 C 304.72 560.00 310.88 560.00 323.20 560.00 L 700.80 560.00 C 713.12 560.00 719.28 560.00 723.99 562.40 A 22.00 22.00 0 0 1 733.60 572.01 C 736.00 576.72 736.00 582.88 736.00 595.20 L 736.00 835.20 C 736.00 862.08 736.00 875.52 730.77 885.79 A 48.00 48.00 0 0 1 709.79 906.77 C 699.52 912.00 686.08 912.00 659.20 912.00 L 364.80 912.00 C 337.92 912.00 324.48 912.00 314.21 906.77 A 48.00 48.00 0 0 1 293.23 885.79 C 288.00 875.52 288.00 862.08 288.00 835.20 Z" fill="url(#pr-grad)" />
+      </g>
+    </g>
+  </g>
+</svg>

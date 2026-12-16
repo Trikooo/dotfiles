@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" fill="none">
+  <title>OpenCode (Omarchy Squared)</title>
+  <defs>
+    <clipPath id="tile-clip">
+      <rect x="0" y="0" width="1024" height="1024" />
+    </clipPath>
+
+    <!-- Exact background gradient: #232323 (0%) -> #0E0E0E (100%) -->
+    <linearGradient id="tile-bg" x1="512" y1="0" x2="512" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#232323" />
+      <stop offset="100%" stop-color="#0E0E0E" />
+    </linearGradient>
+
+    <!-- 2 Tile Inner Shadows (NO drop shadow):
+         1) White 25%, y: +4px, blur: 8px (stdDeviation=4) — overhead top light
+         2) Black 65%, y: -6px, blur: 12px (stdDeviation=6) — complementary bottom bevel -->
+    <filter id="tile-inner-shadows" x="0" y="0" width="1024" height="1024" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feOffset in="SourceAlpha" dx="0" dy="4" result="topOff" />
+      <feGaussianBlur in="topOff" stdDeviation="4" result="topBlur" />
+      <feComposite in="SourceAlpha" in2="topBlur" operator="out" result="topCut" />
+      <feFlood flood-color="#FFFFFF" flood-opacity="0.25" result="topColor" />
+      <feComposite in="topColor" in2="topCut" operator="in" result="innerLight" />
+
+      <feOffset in="SourceAlpha" dx="0" dy="-6" result="botOff" />
+      <feGaussianBlur in="botOff" stdDeviation="6" result="botBlur" />
+      <feComposite in="SourceAlpha" in2="botBlur" operator="out" result="botCut" />
+      <feFlood flood-color="#000000" flood-opacity="0.65" result="botColor" />
+      <feComposite in="botColor" in2="botCut" operator="in" result="innerDark" />
+
+      <feMerge>
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="innerDark" />
+        <feMergeNode in="innerLight" />
+      </feMerge>
+    </filter>
+
+    <!-- Logo Glyph Inner Shadow ONLY (NO drop shadow):
+         Top overhead white inner highlight + subtle bottom dark inner bevel -->
+    <filter id="glyph-inner-shadow" x="0" y="0" width="1024" height="1024" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feOffset in="SourceAlpha" dx="0" dy="3" result="gTopOff" />
+      <feGaussianBlur in="gTopOff" stdDeviation="3" result="gTopBlur" />
+      <feComposite in="SourceAlpha" in2="gTopBlur" operator="out" result="gTopCut" />
+      <feFlood flood-color="#FFFFFF" flood-opacity="0.35" result="gTopCol" />
+      <feComposite in="gTopCol" in2="gTopCut" operator="in" result="gInnerTop" />
+
+      <feOffset in="SourceAlpha" dx="0" dy="-3" result="gBotOff" />
+      <feGaussianBlur in="gBotOff" stdDeviation="3" result="gBotBlur" />
+      <feComposite in="SourceAlpha" in2="gBotBlur" operator="out" result="gBotCut" />
+      <feFlood flood-color="#000000" flood-opacity="0.30" result="gBotCol" />
+      <feComposite in="gBotCol" in2="gBotCut" operator="in" result="gInnerBot" />
+
+      <feMerge>
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="gInnerBot" />
+        <feMergeNode in="gInnerTop" />
+      </feMerge>
+    </filter>
+
+    <linearGradient id="oc-outer" x1="256" y1="96" x2="256" y2="416" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="55%" stop-color="#D4D4D8" />
+      <stop offset="100%" stop-color="#9CA3AF" />
+    </linearGradient>
+    <linearGradient id="oc-inner" x1="256" y1="224" x2="256" y2="352" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#71717A" />
+      <stop offset="100%" stop-color="#3F3F46" />
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#tile-clip)">
+    <rect x="0" y="0" width="1024" height="1024" fill="url(#tile-bg)" filter="url(#tile-inner-shadows)" />
+    <g filter="url(#glyph-inner-shadow)">
+      <g transform="translate(25.6 25.6) scale(1.9)">
+        <path d="M320 224V352H192V224H320Z" fill="url(#oc-inner)" />
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M384 416H128V96H384V416ZM320 160H192V352H320V160Z" fill="url(#oc-outer)" />
+      </g>
+    </g>
+  </g>
+</svg>

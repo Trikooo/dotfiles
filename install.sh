@@ -13,7 +13,7 @@ warn() { printf '\033[1;33m!!\033[0m %s\n' "$*" >&2; }
 [[ $EUID -eq 0 ]] && { echo "Run as your normal user, not root." >&2; exit 1; }
 command -v pacman >/dev/null || { echo "This setup targets Arch/Omarchy." >&2; exit 1; }
 
-# Parts can be skipped: SKIP="packages apps keyd emoji cursor plugins" bash install.sh
+# Parts can be skipped: SKIP="packages debloat apps keyd emoji cursor icons plugins" bash install.sh
 skip() { [[ " ${SKIP:-} " == *" $1 "* ]]; }
 
 # --- 0. get the repo --------------------------------------------------------
@@ -34,6 +34,12 @@ if ! skip packages; then
   for p in "${pkgs[@]}"; do
     $(installer) -S --needed --noconfirm "$p" >/dev/null 2>&1 || warn "could not install $p (skipping)"
   done
+fi
+
+# --- 1b. debloat stock Omarchy apps ------------------------------------------
+if ! skip debloat && [[ -x "$DEST/debloat.sh" ]]; then
+  log "Removing unwanted Omarchy preinstalls"
+  "$DEST/debloat.sh"
 fi
 
 # --- 2. my apps: kite + quran ------------------------------------------------
@@ -97,6 +103,12 @@ if ! skip cursor; then
   command -v gsettings >/dev/null && gsettings set org.gnome.desktop.interface cursor-size 32 || true
 fi
 
+# --- 6b. icons (Omarchy Dark Rounded/Squared) --------------------------------
+if ! skip icons && [[ -x "$DEST/setup-icons.sh" ]]; then
+  log "Omarchy Dark Icons (rounded + squared)"
+  "$DEST/setup-icons.sh"
+fi
+
 # --- 7. Omarchy shell plugins ------------------------------------------------
 if ! skip plugins; then
   log "Omarchy plugins"
@@ -105,6 +117,7 @@ if ! skip plugins; then
   clone https://github.com/typecraft-dev/oma-cast.git typecraft.omacast
   clone https://github.com/Trikooo/omarchy-control-center.git trikoo.control-center
   clone https://github.com/twiking/omacontrol.git io.github.twiking.omacontrol
+  clone https://github.com/SirJul1337/omarchy-lock-explorer.git io.github.sirjul1337.lock-explorer
   [[ -x "$P/typecraft.omacast/bin/omacast" ]] && ln -sfn "$P/typecraft.omacast/bin/omacast" "$HOME/.local/bin/omacast"
 fi
 

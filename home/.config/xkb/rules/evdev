@@ -1,0 +1,16 @@
+! include %S/evdev
+
+! option = symbols
+  custom:ralt_hyper = +custom(ralt_hyper)
+
+! layout[1] option = symbols
+  * custom:ralt_hyper = +custom(ralt_hyper):1
+
+! layout[2] option = symbols
+  * custom:ralt_hyper = +custom(ralt_hyper):2
+
+! layout[3] option = symbols
+  * custom:ralt_hyper = +custom(ralt_hyper):3
+
+! layout[4] option = symbols
+  * custom:ralt_hyper = +custom(ralt_hyper):4

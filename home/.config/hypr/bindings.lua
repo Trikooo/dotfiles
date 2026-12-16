@@ -145,3 +145,11 @@ for _, letter in ipairs(letter_workspaces) do
   o.bind("ALT + " .. label, "Switch to workspace " .. label, hl.dsp.focus({ workspace = ws }), { submap_universal = true })
   o.rebind("ALT + SHIFT + " .. label, "Move window to workspace " .. label, hl.dsp.window.move({ workspace = ws, follow = true }), { submap_universal = true })
 end
+
+-- Terminal on Hyper (MOD3) + Enter instead of Super + Enter;
+-- Browser on Ctrl + Hyper + Enter.
+hl.unbind("SUPER + RETURN")
+o.bind("MOD3 + RETURN", "Terminal", o.launch_terminal())
+o.bind("CTRL + MOD3 + RETURN", "Browser", { omarchy = "browser" })
+
+o.bind("SUPER + ALT + I", "Toggle rounded/squared icons", os.getenv("HOME") .. "/.local/bin/omarchy-icons-toggle")

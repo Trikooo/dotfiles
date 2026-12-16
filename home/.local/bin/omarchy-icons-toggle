@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+# Toggle Omarchy Dark Icons between rounded (Apple 60% squircle) and squared (0px corners).
+# Usage:
+#   omarchy-icons-toggle [rounded|squared|status]
+set -euo pipefail
+
+BASE="$HOME/.local/share/omarchy-dark-icons"
+ACTIVE="$BASE/active"
+
+current_mode() {
+  if [[ -L "$ACTIVE" ]]; then
+    basename "$(readlink "$ACTIVE")"
+  else
+    echo "rounded"
+  fi
+}
+
+case "${1:-toggle}" in
+  status)
+    current_mode
+    exit 0
+    ;;
+  rounded|squared)
+    next="$1"
+    ;;
+  toggle)
+    if [[ "$(current_mode)" == "rounded" ]]; then
+      next="squared"
+    else
+      next="rounded"
+    fi
+    ;;
+  -h|--help)
+    sed -n '2,4p' "${BASH_SOURCE[0]}"
+    exit 0
+    ;;
+  *)
+    echo "Usage: omarchy-icons-toggle [rounded|squared|status]" >&2
+    exit 2
+    ;;
+esac
+
+theme="omarchy-dark"
+omarchy_set="Omarchy Dark ${next^}"
+
+[[ -d "$BASE/$next" ]] || { echo "Missing icon pack directory: $BASE/$next" >&2; exit 1; }
+
+# 1. Flip active symlinks atomically
+ln -sfn "$next" "$BASE/active"
+ln -sfn ".cache/$next" "$BASE/active-cache"
+ln -sfn "png-$next" "$BASE/active-png"
+
+# 2. Switch Omarchy's native icon set
+command -v omarchy >/dev/null && omarchy icons set "$omarchy_set" >/dev/null 2>&1 || true
+
+# 3. Update GTK icon theme (gsettings + GTK 3/4 settings.ini if present)
+command -v gsettings >/dev/null && gsettings set org.gnome.desktop.interface icon-theme "$theme" >/dev/null 2>&1 || true
+for ini in "$HOME/.config/gtk-3.0/settings.ini" "$HOME/.config/gtk-4.0/settings.ini"; do
+  if [[ -f "$ini" ]]; then
+    if grep -q '^gtk-icon-theme-name=' "$ini"; then
+      sed -i "s/^gtk-icon-theme-name=.*/gtk-icon-theme-name=$theme/" "$ini"
+    else
+      printf '\ngtk-icon-theme-name=%s\n' "$theme" >> "$ini"
+    fi
+  fi
+done
+
+# 4. Update Qt6 (qtengine) icon theme
+qtcfg="$HOME/.config/qtengine/config.json"
+if [[ -f "$qtcfg" ]] && command -v python3 >/dev/null; then
+  python3 - "$qtcfg" "$theme" <<'PY'
+import json, sys
+p, theme = sys.argv[1], sys.argv[2]
+with open(p) as f:
+    d = json.load(f)
+d.setdefault("theme", {})["iconTheme"] = theme
+with open(p, "w") as f:
+    json.dump(d, f, indent=2)
+PY
+fi
+
+# 5. Refresh icon cache, Omarchy shell, and Kite daemon
+command -v gtk-update-icon-cache >/dev/null && gtk-update-icon-cache -f -t "$HOME/.local/share/icons/$theme" >/dev/null 2>&1 || true
+command -v omarchy >/dev/null && omarchy restart shell >/dev/null 2>&1 || true
+
+if pgrep -x kite >/dev/null 2>&1; then
+  pkill -x kite || true
+  sleep 0.25
+  setsid -f kite daemon --hidden </dev/null >/dev/null 2>&1 || true
+fi
+
+# 6. Notify
+command -v notify-send >/dev/null && notify-send -a "Omarchy Icons" "Icon style: ${next^}" "Active icon set: $omarchy_set" >/dev/null 2>&1 || true
+echo "Switched icons to $omarchy_set"

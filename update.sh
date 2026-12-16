@@ -4,7 +4,7 @@
 #   ./update.sh [--no-pull] [--packages] [--dry-run]
 # Or one-liner:
 #   curl -fsSL https://raw.githubusercontent.com/Trikooo/dotfiles/master/update.sh | bash
-# Skip parts with: SKIP="plugins keyd restart" ./update.sh
+# Skip parts with: SKIP="debloat icons plugins keyd restart" ./update.sh
 set -euo pipefail
 
 REPO="Trikooo/dotfiles"
@@ -65,6 +65,15 @@ if [[ $WITH_PACKAGES -eq 1 ]] && ! skip packages; then
     for p in "${pkgs[@]}"; do
       $(installer) -S --needed --noconfirm "$p" >/dev/null 2>&1 || warn "could not install $p (skipping)"
     done
+  fi
+fi
+
+# --- 2b. Remove unwanted Omarchy preinstalls ---------------------------------
+if ! skip debloat && [[ -x "$DEST/debloat.sh" ]]; then
+  if [[ $DRY_RUN -eq 1 ]]; then
+    "$DEST/debloat.sh" --dry-run
+  else
+    "$DEST/debloat.sh"
   fi
 fi
 
@@ -134,9 +143,13 @@ if ! skip plugins; then
   sync_plugin https://github.com/typecraft-dev/oma-cast.git typecraft.omacast
   sync_plugin https://github.com/Trikooo/omarchy-control-center.git trikoo.control-center
   sync_plugin https://github.com/twiking/omacontrol.git io.github.twiking.omacontrol
+  sync_plugin https://github.com/SirJul1337/omarchy-lock-explorer.git io.github.sirjul1337.lock-explorer
 
   if [[ $DRY_RUN -eq 0 ]]; then
     [[ -x "$P/typecraft.omacast/bin/omacast" ]] && ln -sfn "$P/typecraft.omacast/bin/omacast" "$HOME/.local/bin/omacast"
+    if systemctl --user is-enabled localsend-drop.service >/dev/null 2>&1 || systemctl --user is-active localsend-drop.service >/dev/null 2>&1; then
+      systemctl --user disable --now localsend-drop.service >/dev/null 2>&1 || true
+    fi
   fi
 fi
 
@@ -161,9 +174,22 @@ if ! skip keyd && [[ -d "$DEST/system/etc/keyd" ]]; then
   fi
 fi
 
+# --- 5b. Icon theme (Omarchy Dark Rounded/Squared) ---------------------------
+icons_changed=0
+if ! skip icons && [[ -x "$DEST/setup-icons.sh" ]]; then
+  if [[ $DRY_RUN -eq 1 ]]; then
+    "$DEST/setup-icons.sh" --dry-run
+  else
+    before_gtk="$(command -v gsettings >/dev/null && gsettings get org.gnome.desktop.interface icon-theme 2>/dev/null | tr -d "'" || true)"
+    "$DEST/setup-icons.sh"
+    after_gtk="$(command -v gsettings >/dev/null && gsettings get org.gnome.desktop.interface icon-theme 2>/dev/null | tr -d "'" || true)"
+    [[ "$before_gtk" != "$after_gtk" ]] && icons_changed=1
+  fi
+fi
+
 # --- 6. Reload desktop components --------------------------------------------
 if [[ $DRY_RUN -eq 0 ]] && ! skip restart; then
-  if [[ $updated_files -gt 0 || $plugins_changed -gt 0 ]]; then
+  if [[ $updated_files -gt 0 || $plugins_changed -gt 0 || $icons_changed -gt 0 ]]; then
     log "Reloading Hyprland and Omarchy shell"
     command -v omarchy-restart-xcompose >/dev/null && omarchy-restart-xcompose || true
     command -v hyprctl >/dev/null && hyprctl reload >/dev/null 2>&1 || true

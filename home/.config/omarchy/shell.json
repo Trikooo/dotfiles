@@ -1,18 +1,9 @@
 {
   "bar": {
-    "background": "glassy",
+    "background": "none",
     "layout": {
       "center": [],
-      "centerBegin": [
-        {
-          "birthYear": 2000,
-          "format": "ddd d MMM HH:mm",
-          "formatAlt": "d MMMM 'W'ww yyyy",
-          "id": "omarchy.clock",
-          "lifeExpectancy": 63,
-          "verticalFormat": "HH\n—\nmm"
-        }
-      ],
+      "centerBegin": [],
       "centerEnd": [
         {
           "id": "omarchy.system-update"
@@ -37,7 +28,18 @@
           "id": "omarchy.power"
         },
         {
+          "id": "omarchy.network"
+        },
+        {
           "id": "trikoo.control-center"
+        },
+        {
+          "birthYear": 2000,
+          "format": "ddd d MMM HH:mm",
+          "formatAlt": "d MMMM 'W'ww yyyy",
+          "id": "omarchy.clock",
+          "lifeExpectancy": 63,
+          "verticalFormat": "HH\n—\nmm"
         },
         {
           "id": "omarchy.mv7plus"
@@ -47,6 +49,12 @@
     },
     "position": "top"
   },
+  "cloneSourceRestores": [
+    "io.github.sirjul1337.lock-explorer"
+  ],
+  "disabledPlugins": [
+    "omarchy.lock"
+  ],
   "dock": {
     "pinned": [
       "folio",
@@ -70,6 +78,12 @@
     },
     {
       "id": "trikoo.awake-on-ac"
+    },
+    {
+      "design": "blueprint",
+      "id": "io.github.sirjul1337.lock-explorer",
+      "openAs": "panel",
+      "tourSeen": true
     }
   ],
   "version": 1

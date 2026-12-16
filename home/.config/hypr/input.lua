@@ -69,6 +69,6 @@ hl.config({
 hl.config({
   input = {
     kb_layout = "us,ara_mac123",
-    kb_options = "",
+    kb_options = "custom:ralt_hyper",
   },
 })
