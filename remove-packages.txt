@@ -1,5 +1,5 @@
 # Stock Omarchy bloat packages to uninstall on setup and updates.
-# Intentionally kept: chromium, localsend, obsidian, opencode, pi-coding-agent, herdr.
+# Intentionally kept: chromium, localsend, obsidian, opencode, pi-coding-agent, herdr, monologue, omacut.
 libreoffice-fresh
 cliamp
 disktree-bin
@@ -14,8 +14,6 @@ fantasi
 signed
 flowtunes
 omarchy-local-ai
-omacut
-monologue
 tobi-try
 openai-codex
 moonlight-qt

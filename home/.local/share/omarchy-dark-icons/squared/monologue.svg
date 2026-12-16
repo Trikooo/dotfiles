@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" fill="none">
+  <title>Monologue (Omarchy Squared)</title>
+  <defs>
+    <clipPath id="tile-clip">
+      <rect x="0" y="0" width="1024" height="1024" />
+    </clipPath>
+
+    <linearGradient id="tile-bg" x1="512" y1="0" x2="512" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#232323" />
+      <stop offset="100%" stop-color="#0E0E0E" />
+    </linearGradient>
+
+    <filter id="tile-inner-shadows" x="0" y="0" width="1024" height="1024" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feOffset in="SourceAlpha" dx="0" dy="4" result="topOff" />
+      <feGaussianBlur in="topOff" stdDeviation="4" result="topBlur" />
+      <feComposite in="SourceAlpha" in2="topBlur" operator="out" result="topCut" />
+      <feFlood flood-color="#FFFFFF" flood-opacity="0.25" result="topColor" />
+      <feComposite in="topColor" in2="topCut" operator="in" result="innerLight" />
+
+      <feOffset in="SourceAlpha" dx="0" dy="-6" result="botOff" />
+      <feGaussianBlur in="botOff" stdDeviation="6" result="botBlur" />
+      <feComposite in="SourceAlpha" in2="botBlur" operator="out" result="botCut" />
+      <feFlood flood-color="#000000" flood-opacity="0.65" result="botColor" />
+      <feComposite in="botColor" in2="botCut" operator="in" result="innerDark" />
+
+      <feMerge>
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="innerDark" />
+        <feMergeNode in="innerLight" />
+      </feMerge>
+    </filter>
+
+    <filter id="glyph-inner-shadow" x="0" y="0" width="1024" height="1024" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feOffset in="SourceAlpha" dx="0" dy="3" result="gTopOff" />
+      <feGaussianBlur in="gTopOff" stdDeviation="3" result="gTopBlur" />
+      <feComposite in="SourceAlpha" in2="gTopBlur" operator="out" result="gTopCut" />
+      <feFlood flood-color="#FFFFFF" flood-opacity="0.35" result="gTopCol" />
+      <feComposite in="gTopCol" in2="gTopCut" operator="in" result="gInnerTop" />
+
+      <feOffset in="SourceAlpha" dx="0" dy="-3" result="gBotOff" />
+      <feGaussianBlur in="gBotOff" stdDeviation="3" result="gBotBlur" />
+      <feComposite in="SourceAlpha" in2="gBotBlur" operator="out" result="gBotCut" />
+      <feFlood flood-color="#000000" flood-opacity="0.30" result="gBotCol" />
+      <feComposite in="gBotCol" in2="gBotCut" operator="in" result="gInnerBot" />
+
+      <feMerge>
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="gInnerBot" />
+        <feMergeNode in="gInnerTop" />
+      </feMerge>
+    </filter>
+
+    <linearGradient id="mono-ring" x1="512" y1="206" x2="512" y2="818" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="55%" stop-color="#E4E8F0" />
+      <stop offset="100%" stop-color="#B6C0D0" />
+    </linearGradient>
+    <linearGradient id="mono-disc" x1="512" y1="280" x2="512" y2="744" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9CC0FF" />
+      <stop offset="50%" stop-color="#7BA7F7" />
+      <stop offset="100%" stop-color="#4C7CE0" />
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#tile-clip)">
+    <rect x="0" y="0" width="1024" height="1024" fill="url(#tile-bg)" filter="url(#tile-inner-shadows)" />
+    <g filter="url(#glyph-inner-shadow)">
+      <circle cx="512" cy="512" r="287" stroke="url(#mono-ring)" stroke-width="38" fill="none" />
+      <circle cx="512" cy="512" r="232" fill="url(#mono-disc)" />
+    </g>
+  </g>
+</svg>

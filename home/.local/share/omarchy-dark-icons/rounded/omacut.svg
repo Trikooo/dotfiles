@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" fill="none">
+  <title>Omacut (Omarchy Rounded)</title>
+  <defs>
+    <clipPath id="tile-clip">
+      <path d="M 0.00 366.51 C 0.00 238.22 0.00 174.07 24.97 125.07 A 229.07 229.07 0 0 1 125.07 24.97 C 174.07 0.00 238.22 0.00 366.51 0.00 L 657.49 0.00 C 785.78 0.00 849.93 0.00 898.93 24.97 A 229.07 229.07 0 0 1 999.03 125.07 C 1024.00 174.07 1024.00 238.22 1024.00 366.51 L 1024.00 657.49 C 1024.00 785.78 1024.00 849.93 999.03 898.93 A 229.07 229.07 0 0 1 898.93 999.03 C 849.93 1024.00 785.78 1024.00 657.49 1024.00 L 366.51 1024.00 C 238.22 1024.00 174.07 1024.00 125.07 999.03 A 229.07 229.07 0 0 1 24.97 898.93 C 0.00 849.93 0.00 785.78 0.00 657.49 Z" />
+    </clipPath>
+
+    <linearGradient id="tile-bg" x1="512" y1="0" x2="512" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#232323" />
+      <stop offset="100%" stop-color="#0E0E0E" />
+    </linearGradient>
+
+    <filter id="tile-inner-shadows" x="0" y="0" width="1024" height="1024" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feOffset in="SourceAlpha" dx="0" dy="4" result="topOff" />
+      <feGaussianBlur in="topOff" stdDeviation="4" result="topBlur" />
+      <feComposite in="SourceAlpha" in2="topBlur" operator="out" result="topCut" />
+      <feFlood flood-color="#FFFFFF" flood-opacity="0.25" result="topColor" />
+      <feComposite in="topColor" in2="topCut" operator="in" result="innerLight" />
+
+      <feOffset in="SourceAlpha" dx="0" dy="-6" result="botOff" />
+      <feGaussianBlur in="botOff" stdDeviation="6" result="botBlur" />
+      <feComposite in="SourceAlpha" in2="botBlur" operator="out" result="botCut" />
+      <feFlood flood-color="#000000" flood-opacity="0.65" result="botColor" />
+      <feComposite in="botColor" in2="botCut" operator="in" result="innerDark" />
+
+      <feMerge>
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="innerDark" />
+        <feMergeNode in="innerLight" />
+      </feMerge>
+    </filter>
+
+    <filter id="glyph-inner-shadow" x="0" y="0" width="1024" height="1024" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feOffset in="SourceAlpha" dx="0" dy="3" result="gTopOff" />
+      <feGaussianBlur in="gTopOff" stdDeviation="3" result="gTopBlur" />
+      <feComposite in="SourceAlpha" in2="gTopBlur" operator="out" result="gTopCut" />
+      <feFlood flood-color="#FFFFFF" flood-opacity="0.35" result="gTopCol" />
+      <feComposite in="gTopCol" in2="gTopCut" operator="in" result="gInnerTop" />
+
+      <feOffset in="SourceAlpha" dx="0" dy="-3" result="gBotOff" />
+      <feGaussianBlur in="gBotOff" stdDeviation="3" result="gBotBlur" />
+      <feComposite in="SourceAlpha" in2="gBotBlur" operator="out" result="gBotCut" />
+      <feFlood flood-color="#000000" flood-opacity="0.30" result="gBotCol" />
+      <feComposite in="gBotCol" in2="gBotCut" operator="in" result="gInnerBot" />
+
+      <feMerge>
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="gInnerBot" />
+        <feMergeNode in="gInnerTop" />
+      </feMerge>
+    </filter>
+
+    <linearGradient id="cut-body" x1="256" y1="146" x2="256" y2="366" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#323850" />
+      <stop offset="100%" stop-color="#202436" />
+    </linearGradient>
+    <linearGradient id="cut-frame" x1="256" y1="194" x2="256" y2="318" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9CE2FF" />
+      <stop offset="50%" stop-color="#7AA2F7" />
+      <stop offset="100%" stop-color="#5B83DC" />
+    </linearGradient>
+    <linearGradient id="cut-handle" x1="256" y1="118" x2="256" y2="394" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D8C2FF" />
+      <stop offset="50%" stop-color="#BB9AF7" />
+      <stop offset="100%" stop-color="#8F6ED6" />
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#tile-clip)">
+    <path d="M 0.00 366.51 C 0.00 238.22 0.00 174.07 24.97 125.07 A 229.07 229.07 0 0 1 125.07 24.97 C 174.07 0.00 238.22 0.00 366.51 0.00 L 657.49 0.00 C 785.78 0.00 849.93 0.00 898.93 24.97 A 229.07 229.07 0 0 1 999.03 125.07 C 1024.00 174.07 1024.00 238.22 1024.00 366.51 L 1024.00 657.49 C 1024.00 785.78 1024.00 849.93 999.03 898.93 A 229.07 229.07 0 0 1 898.93 999.03 C 849.93 1024.00 785.78 1024.00 657.49 1024.00 L 366.51 1024.00 C 238.22 1024.00 174.07 1024.00 125.07 999.03 A 229.07 229.07 0 0 1 24.97 898.93 C 0.00 849.93 0.00 785.78 0.00 657.49 Z" fill="url(#tile-bg)" filter="url(#tile-inner-shadows)" />
+    <g filter="url(#glyph-inner-shadow)">
+      <g transform="translate(512 512) scale(1.6667) translate(-256 -256)">
+        <rect x="64" y="146" width="384" height="220" rx="18" fill="url(#cut-body)" stroke="#565F89" stroke-width="3" />
+        <g fill="#565F89">
+          <rect x="86" y="162" width="28" height="16" rx="6" />
+          <rect x="146" y="162" width="28" height="16" rx="6" />
+          <rect x="206" y="162" width="28" height="16" rx="6" />
+          <rect x="278" y="162" width="28" height="16" rx="6" />
+          <rect x="338" y="162" width="28" height="16" rx="6" />
+          <rect x="398" y="162" width="28" height="16" rx="6" />
+          <rect x="86" y="334" width="28" height="16" rx="6" />
+          <rect x="146" y="334" width="28" height="16" rx="6" />
+          <rect x="206" y="334" width="28" height="16" rx="6" />
+          <rect x="278" y="334" width="28" height="16" rx="6" />
+          <rect x="338" y="334" width="28" height="16" rx="6" />
+          <rect x="398" y="334" width="28" height="16" rx="6" />
+        </g>
+        <rect x="82" y="194" width="62" height="124" rx="10" fill="#565F89" opacity="0.65" />
+        <rect x="368" y="194" width="62" height="124" rx="10" fill="#565F89" opacity="0.65" />
+        <rect x="176" y="194" width="74" height="124" rx="10" fill="url(#cut-frame)" />
+        <rect x="262" y="194" width="74" height="124" rx="10" fill="url(#cut-frame)" />
+        <rect x="148" y="118" width="24" height="276" rx="12" fill="url(#cut-handle)" />
+        <rect x="340" y="118" width="24" height="276" rx="12" fill="url(#cut-handle)" />
+        <rect x="157" y="238" width="6" height="36" rx="3" fill="#1A1B26" opacity="0.45" />
+        <rect x="349" y="238" width="6" height="36" rx="3" fill="#1A1B26" opacity="0.45" />
+      </g>
+    </g>
+  </g>
+</svg>
